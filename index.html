@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExpenseMate | Personal Finance</title>
+
+    <style>
+
+        /* =========================
+           BASIC SETTINGS
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f6f7fb;
+            color: #20232a;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: #5b5ce2;
+            color: white;
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            color: #20232a;
+        }
+
+        .brand h2 span {
+            color: #5b5ce2;
+        }
+
+        .brand p {
+            font-size: 10px;
+            color: #999;
+            margin-top: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: #666;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            background: #eeeeff;
+            color: #5556d6;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 430px;
+
+            padding: 65px 8%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background:
+                radial-gradient(circle at 80% 20%, #e3e4ff, transparent 30%),
+                linear-gradient(135deg, #f5f5ff, #ffffff);
+        }
+
+        .hero-left {
+            max-width: 600px;
+        }
+
+        .tag {
+            display: inline-block;
+
+            background: #eeeeff;
+            color: #5758d9;
+
+            padding: 7px 13px;
+            border-radius: 20px;
+
+            font-size: 12px;
+            font-weight: bold;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.08;
+
+            color: #171923;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #5b5ce2;
+        }
+
+        .hero-description {
+            color: #70727c;
+            font-size: 16px;
+            line-height: 1.7;
+
+            max-width: 500px;
+
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .primary-button {
+            background: #5b5ce2;
+            color: white;
+
+            padding: 13px 21px;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            transition: 0.2s;
+        }
+
+        .primary-button:hover {
+            background: #4647c9;
+        }
+
+        .secondary-button {
+            background: white;
+            color: #5556d6;
+
+            padding: 13px 21px;
+
+            border-radius: 9px;
+
+            border: 1px solid #dfe0f7;
+
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .secondary-button:hover {
+            background: #f3f3ff;
+        }
+
+
+        /* =========================
+           BALANCE CARD
+        ========================= */
+
+        .balance-card {
+            width: 360px;
+
+            background: #20212d;
+            color: white;
+
+            border-radius: 22px;
+
+            padding: 28px;
+
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .balance-top {
+            display: flex;
+            justify-content: space-between;
+
+            color: #a7a8b2;
+
+            font-size: 13px;
+        }
+
+        .balance-card h2 {
+            font-size: 38px;
+            margin-top: 15px;
+        }
+
+        .balance-card .green {
+            color: #61d89a;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+
+        /* Fake chart */
+
+        .chart {
+            height: 110px;
+
+            display: flex;
+            align-items: flex-end;
+
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+        .chart-bar {
+            flex: 1;
+
+            background: #696ae8;
+
+            border-radius: 5px 5px 0 0;
+        }
+
+        .c1 { height: 30%; }
+        .c2 { height: 45%; }
+        .c3 { height: 38%; }
+        .c4 { height: 62%; }
+        .c5 { height: 52%; }
+        .c6 { height: 78%; }
+        .c7 { height: 95%; }
+
+
+        /* =========================
+           MAIN DASHBOARD
+        ========================= */
+
+        .dashboard {
+            max-width: 1200px;
+            margin: auto;
+
+            padding: 55px 30px;
+        }
+
+        .section-label {
+            color: #5b5ce2;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 5px;
+        }
+
+        .section-title {
+            font-size: 27px;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================
+           SUMMARY CARDS
+        ========================= */
+
+        .summary {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .summary-card {
+            background: white;
+
+            border-radius: 16px;
+
+            padding: 24px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 17px;
+
+            border: 1px solid #ededed;
+
+            transition: 0.25s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 12px 30px rgba(0,0,0,0.07);
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+
+            border-radius: 13px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .income-icon {
+            background: #e5f8ed;
+            color: #22a45a;
+        }
+
+        .expense-icon {
+            background: #ffebeb;
+            color: #e24a4a;
+        }
+
+        .budget-icon {
+            background: #eeeeff;
+            color: #5b5ce2;
+        }
+
+        .summary-card p {
+            color: #888;
+
+            font-size: 13px;
+
+            margin-bottom: 2px;
+        }
+
+        .summary-card h3 {
+            font-size: 22px;
+
+            margin-bottom: 2px;
+        }
+
+        .summary-card small {
+            color: #aaa;
+
+            font-size: 11px;
+        }
+
+
+        /* =========================
+           LOWER SECTION
+        ========================= */
+
+        .lower-section {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 20px;
+
+            margin-top: 25px;
+        }
+
+        .box {
+            background: white;
+
+            border-radius: 16px;
+
+            padding: 26px;
+
+            border: 1px solid #ededed;
+        }
+
+        .box-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .box-header h3 {
+            font-size: 19px;
+        }
+
+        .view-link {
+            color: #5b5ce2;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           BUDGET
+        ========================= */
+
+        .budget-row {
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 12px;
+        }
+
+        .budget-row span {
+            color: #888;
+
+            font-size: 13px;
+        }
+
+        .budget-row strong {
+            font-size: 15px;
+        }
+
+        .progress-background {
+            width: 100%;
+
+            height: 11px;
+
+            background: #eeeeee;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            margin-top: 8px;
+        }
+
+        .progress {
+            width: 58%;
+
+            height: 100%;
+
+            background: #5b5ce2;
+
+            border-radius: 20px;
+        }
+
+        .remaining {
+            color: #22a45a;
+
+            font-size: 13px;
+
+            margin-top: 15px;
+        }
+
+
+        /* =========================
+           EXPENSE LIST
+        ========================= */
+
+        .expense {
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 13px 0;
+
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .expense:last-child {
+            border-bottom: none;
+        }
+
+        .expense-icon {
+            width: 40px;
+            height: 40px;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+        }
+
+        .food {
+            background: #fff2df;
+        }
+
+        .travel {
+            background: #e7f3ff;
+        }
+
+        .shopping {
+            background: #f1eaff;
+        }
+
+        .expense-info {
+            flex: 1;
+        }
+
+        .expense-info strong {
+            display: block;
+
+            font-size: 14px;
+        }
+
+        .expense-info span {
+            color: #aaa;
+
+            font-size: 11px;
+        }
+
+        .expense-amount {
+            color: #e24a4a;
+
+            font-size: 14px;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #20212d;
+
+            color: #999;
+
+            text-align: center;
+
+            padding: 30px;
+        }
+
+        footer strong {
+            color: white;
+
+            font-size: 18px;
+        }
+
+        footer span {
+            color: #7776e8;
+        }
+
+        footer p {
+            font-size: 12px;
+
+            margin-top: 6px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .navbar {
+                padding: 15px 4%;
+
+                height: auto;
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            .hero {
+                flex-direction: column;
+
+                text-align: center;
+
+                gap: 45px;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .lower-section {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .nav-links {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 45px 20px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .balance-card {
+                width: 100%;
+            }
+
+            .dashboard {
+                padding: 40px 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                ₹
+            </div>
+
+            <div>
+
+                <h2>
+                    Expense<span>Mate</span>
+                </h2>
+
+                <p>
+                    PERSONAL FINANCE
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html" class="active">
+                Home
+            </a>
+
+            <a href="expense.html">
+                Expenses
+            </a>
+
+            <a href="budget.html">
+                Budget
+            </a>
+
+            <a href="history">
+                History
+            </a>
+            <a href="summary">
+                Summary
+            </a>
+            <a href="compare">
+                Compare
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero">
+
+
+        <div class="hero-left">
+
+            <div class="tag">
+                PERSONAL FINANCE DASHBOARD
+            </div>
+
+
+            <h1>
+
+                Manage your money.
+                <br>
+
+                <span>Build better habits.</span>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                Keep track of your daily expenses,
+                plan your monthly budget, and understand
+                where your money goes — all in one place.
+
+            </p>
+
+
+            <div class="buttons">
+
+                <a
+                    href="expense.html"
+                    class="primary-button">
+
+                    + Add Expense
+
+                </a>
+
+
+                <a
+                    href="budget.html"
+                    class="secondary-button">
+
+                    View Budget
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Balance Card -->
+
+        <div class="balance-card">
+
+            <div class="balance-top">
+
+                <span>
+                    Monthly Balance
+                </span>
+
+                <span>
+                    •••
+                </span>
+
+            </div>
+
+
+            <h2>
+                ₹18,500
+            </h2>
+
+
+            <p class="green">
+                ↑ 12.5% from last month
+            </p>
+
+
+            <div class="chart">
+
+                <div class="chart-bar c1"></div>
+
+                <div class="chart-bar c2"></div>
+
+                <div class="chart-bar c3"></div>
+
+                <div class="chart-bar c4"></div>
+
+                <div class="chart-bar c5"></div>
+
+                <div class="chart-bar c6"></div>
+
+                <div class="chart-bar c7"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         DASHBOARD
+    ========================== -->
+
+    <main class="dashboard">
+
+
+        <p class="section-label">
+            OVERVIEW
+        </p>
+
+        <h2 class="section-title">
+            Financial Summary
+        </h2>
+
+
+
+        <!-- Summary Cards -->
+
+        <div class="summary">
+
+
+            <div class="summary-card">
+
+                <div class="icon income-icon">
+                    ₹
+                </div>
+
+                <div>
+
+                    <p>
+                        Total Income
+                    </p>
+
+                    <h3>
+                        ₹30,000
+                    </h3>
+
+                    <small>
+                        This month
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <div class="icon expense-icon">
+                    ↓
+                </div>
+
+                <div>
+
+                    <p>
+                        Total Expenses
+                    </p>
+
+                    <h3>
+                        ₹11,500
+                    </h3>
+
+                    <small>
+                        This month
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <div class="icon budget-icon">
+                    %
+                </div>
+
+                <div>
+
+                    <p>
+                        Budget Used
+                    </p>
+
+                    <h3>
+                        58%
+                    </h3>
+
+                    <small>
+                        ₹11,500 of ₹20,000
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- Lower Section -->
+
+        <div class="lower-section">
+
+
+            <!-- Budget -->
+
+            <div class="box">
+
+                <div class="box-header">
+
+                    <h3>
+                        Monthly Budget
+                    </h3>
+
+                    <a
+                        href="budget.html"
+                        class="view-link">
+
+                        Manage
+
+                    </a>
+
+                </div>
+
+
+                <div class="budget-row">
+
+                    <span>
+                        Budget
+                    </span>
+
+                    <strong>
+                        ₹20,000
+                    </strong>
+
+                </div>
+
+
+                <div class="budget-row">
+
+                    <span>
+                        Spent
+                    </span>
+
+                    <strong>
+                        ₹11,500
+                    </strong>
+
+                </div>
+
+
+                <div class="progress-background">
+
+                    <div class="progress"></div>
+
+                </div>
+
+
+                <p class="remaining">
+
+                    ✓ ₹8,500 remaining this month
+
+                </p>
+
+            </div>
+
+
+
+            <!-- Recent Expenses -->
+
+            <div class="box">
+
+                <div class="box-header">
+
+                    <h3>
+                        Recent Expenses
+                    </h3>
+
+                    <a
+                        href="history"
+                        class="view-link">
+
+                        View All
+
+                    </a>
+
+                </div>
+
+
+
+                <div class="expense">
+
+                    <div class="expense-icon food">
+                        🍔
+                    </div>
+
+                    <div class="expense-info">
+
+                        <strong>
+                            Food
+                        </strong>
+
+                        <span>
+                            Today
+                        </span>
+
+                    </div>
+
+                    <div class="expense-amount">
+                        - ₹250
+                    </div>
+
+                </div>
+
+
+
+                <div class="expense">
+
+                    <div class="expense-icon travel">
+                        🚌
+                    </div>
+
+                    <div class="expense-info">
+
+                        <strong>
+                            Travel
+                        </strong>
+
+                        <span>
+                            Yesterday
+                        </span>
+
+                    </div>
+
+                    <div class="expense-amount">
+                        - ₹120
+                    </div>
+
+                </div>
+
+
+
+                <div class="expense">
+
+                    <div class="expense-icon shopping">
+                        🛍
+                    </div>
+
+                    <div class="expense-info">
+
+                        <strong>
+                            Shopping
+                        </strong>
+
+                        <span>
+                            18 Sep 2026
+                        </span>
+
+                    </div>
+
+                    <div class="expense-amount">
+                        - ₹850
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <strong>
+            Expense<span>Mate</span>
+        </strong>
+
+        <p>
+            Personal Expense & Budget Management System
+        </p>
+
+        <p>
+            © 2026 ExpenseMate
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

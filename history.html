@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense History | ExpenseMate</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+
+            background: #f6f7fb;
+
+            color: #20212d;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 72px;
+
+            background: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 8%;
+
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .brand {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            background: #5b5ce2;
+
+            color: white;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 22px;
+
+            font-weight: bold;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+        }
+
+        .brand h2 span {
+            color: #5b5ce2;
+        }
+
+        .brand p {
+            color: #999;
+
+            font-size: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: #666;
+
+            padding: 10px 16px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            background: #eeeeff;
+
+            color: #5556d6;
+        }
+
+
+        /* ================= PAGE ================= */
+
+        .page {
+            max-width: 1150px;
+
+            margin: auto;
+
+            padding: 55px 25px 70px;
+        }
+
+
+        /* ================= HEADING ================= */
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .tag {
+            display: inline-block;
+
+            background: #eeeeff;
+
+            color: #5758d9;
+
+            padding: 7px 14px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 12px;
+        }
+
+        .heading h1 {
+            font-size: 34px;
+
+            margin-bottom: 7px;
+        }
+
+        .heading p {
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        /* ================= TOP CARDS ================= */
+
+        .summary {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+
+            border: 1px solid #eeeeee;
+
+            border-radius: 15px;
+
+            padding: 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .summary-icon {
+            width: 45px;
+            height: 45px;
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: bold;
+
+            font-size: 19px;
+        }
+
+        .red {
+            background: #ffebeb;
+
+            color: #e24a4a;
+        }
+
+        .purple {
+            background: #eeeeff;
+
+            color: #5b5ce2;
+        }
+
+        .green {
+            background: #e5f8ed;
+
+            color: #22a45a;
+        }
+
+        .summary-card p {
+            color: #888;
+
+            font-size: 12px;
+
+            margin-bottom: 3px;
+        }
+
+        .summary-card h3 {
+            font-size: 20px;
+        }
+
+
+        /* ================= HISTORY CARD ================= */
+
+        .history-card {
+            background: white;
+
+            border: 1px solid #eeeeee;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        }
+
+        .history-header {
+            padding: 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .history-header h2 {
+            font-size: 20px;
+        }
+
+        .history-header p {
+            color: #999;
+
+            font-size: 12px;
+
+            margin-top: 3px;
+        }
+
+
+        /* ================= FILTER ================= */
+
+        .filter {
+            padding: 15px 25px;
+
+            background: #fafafa;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .filter span {
+            color: #888;
+
+            font-size: 12px;
+        }
+
+        .filter select {
+            padding: 8px 12px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 7px;
+
+            background: white;
+
+            font-size: 12px;
+        }
+
+
+        /* ================= TABLE ================= */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+
+            padding: 16px 20px;
+
+            background: #fafafa;
+
+            color: #888;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 17px 20px;
+
+            border-top: 1px solid #f0f0f0;
+
+            font-size: 13px;
+        }
+
+        tr:hover {
+            background: #fafaff;
+        }
+
+
+        /* ================= CATEGORY ================= */
+
+        .category {
+            display: inline-block;
+
+            padding: 5px 9px;
+
+            border-radius: 6px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+        }
+
+        .food {
+            background: #fff1df;
+
+            color: #c77720;
+        }
+
+        .travel {
+            background: #e8f4ff;
+
+            color: #327bb5;
+        }
+
+        .shopping {
+            background: #f0eaff;
+
+            color: #7655c7;
+        }
+
+        .education {
+            background: #e6f8ef;
+
+            color: #25834f;
+        }
+
+        .bills {
+            background: #ffe9e9;
+
+            color: #c94c4c;
+        }
+
+
+        /* ================= AMOUNT ================= */
+
+        .amount {
+            color: #e24a4a;
+
+            font-weight: bold;
+        }
+
+
+        /* ================= PAYMENT ================= */
+
+        .payment {
+            color: #777;
+
+            font-size: 12px;
+        }
+
+
+        /* ================= EMPTY NOTE ================= */
+
+        .bottom-note {
+            padding: 18px 25px;
+
+            color: #999;
+
+            font-size: 12px;
+
+            background: #fafafa;
+
+            border-top: 1px solid #eeeeee;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:800px) {
+
+            .navbar {
+                height: auto;
+
+                padding: 15px 5%;
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .history-header {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                ₹
+            </div>
+
+            <div>
+
+                <h2>
+                    Expense<span>Mate</span>
+                </h2>
+
+                <p>
+                    PERSONAL FINANCE
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="expense.html">
+                Expenses
+            </a>
+
+            <a href="budget.html">
+                Budget
+            </a>
+
+            <a href="history.html" class="active">
+                History
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- PAGE -->
+
+    <main class="page">
+
+
+        <!-- HEADING -->
+
+        <div class="heading">
+
+            <div class="tag">
+                EXPENSE TRACKING
+            </div>
+
+            <h1>
+                Expense History
+            </h1>
+
+            <p>
+                View and review your previous spending activities.
+            </p>
+
+        </div>
+
+
+
+        <!-- SUMMARY -->
+
+        <div class="summary">
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon red">
+                    ₹
+                </div>
+
+                <div>
+
+                    <p>
+                        Total Expenses
+                    </p>
+
+                    <h3>
+                        ₹11,500
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon purple">
+                    #
+                </div>
+
+                <div>
+
+                    <p>
+                        Transactions
+                    </p>
+
+                    <h3>
+                        24
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon green">
+                    ↓
+                </div>
+
+                <div>
+
+                    <p>
+                        Average Expense
+                    </p>
+
+                    <h3>
+                        ₹479
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- HISTORY -->
+
+        <div class="history-card">
+
+
+            <div class="history-header">
+
+                <div>
+
+                    <h2>
+                        Recent Transactions
+                    </h2>
+
+                    <p>
+                        Your latest recorded expenses
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FILTER -->
+
+            <div class="filter">
+
+                <span>
+                    Showing recent expenses
+                </span>
+
+                <select>
+
+                    <option>
+                        All Categories
+                    </option>
+
+                    <option>
+                        Food
+                    </option>
+
+                    <option>
+                        Travel
+                    </option>
+
+                    <option>
+                        Shopping
+                    </option>
+
+                    <option>
+                        Education
+                    </option>
+
+                    <option>
+                        Bills
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Expense
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Payment
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td>
+                                23 Sep 2026
+                            </td>
+
+                            <td>
+                                Lunch
+                            </td>
+
+                            <td>
+
+                                <span class="category food">
+                                    Food
+                                </span>
+
+                            </td>
+
+                            <td class="payment">
+                                UPI
+                            </td>
+
+                            <td class="amount">
+                                - ₹250
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+                                22 Sep 2026
+                            </td>
+
+                            <td>
+                                Bus Travel
+                            </td>
+
+                            <td>
+
+                                <span class="category travel">
+                                    Travel
+                                </span>
+
+                            </td>
+
+                            <td class="payment">
+                                Cash
+                            </td>
+
+                            <td class="amount">
+                                - ₹120
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+                                20 Sep 2026
+                            </td>
+
+                            <td>
+                                New Clothes
+                            </td>
+
+                            <td>
+
+                                <span class="category shopping">
+                                    Shopping
+                                </span>
+
+                            </td>
+
+                            <td class="payment">
+                                Debit Card
+                            </td>
+
+                            <td class="amount">
+                                - ₹850
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+                                18 Sep 2026
+                            </td>
+
+                            <td>
+                                Course Book
+                            </td>
+
+                            <td>
+
+                                <span class="category education">
+                                    Education
+                                </span>
+
+                            </td>
+
+                            <td class="payment">
+                                UPI
+                            </td>
+
+                            <td class="amount">
+                                - ₹600
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+                                15 Sep 2026
+                            </td>
+
+                            <td>
+                                Internet Bill
+                            </td>
+
+                            <td>
+
+                                <span class="category bills">
+                                    Bills
+                                </span>
+
+                            </td>
+
+                            <td class="payment">
+                                UPI
+                            </td>
+
+                            <td class="amount">
+                                - ₹700
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <div class="bottom-note">
+
+                Showing sample expense records for the current month.
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>

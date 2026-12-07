@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget | ExpenseMate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">&#8377;</div>
+            <div>
+                <h2>Expense<span>Mate</span></h2>
+                <p>PERSONAL FINANCE</p>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="expense.html">Expenses</a>
+            <a href="budget.html" class="active">Budget</a>
+            <a href="history">History</a>
+            <a href="summary">Summary</a>
+            <a href="compare">Compare</a>
+        </nav>
+    </header>
+
+    <main class="page">
+
+        <div class="heading">
+            <div class="tag">BUDGET MANAGEMENT</div>
+            <h1>Set Your Monthly Budget</h1>
+            <p>Plan your spending and stay on track with your financial goals.</p>
+        </div>
+
+        <div class="main-grid">
+
+            <div class="card">
+                <h2 class="card-title">Create Budget</h2>
+                <p class="card-subtitle">Set a spending limit for your month.</p>
+
+                <form id="budgetForm">
+
+                    <div class="form-group">
+                        <label for="budgetAmount">Monthly Budget (&#8377;)</label>
+                        <input
+                            type="number"
+                            id="budgetAmount"
+                            min="1"
+                            step="0.01"
+                            placeholder="Example: 20000"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budgetCategory">Budget Category</label>
+                        <select id="budgetCategory">
+                            <option>Overall Budget</option>
+                            <option>Food</option>
+                            <option>Travel</option>
+                            <option>Shopping</option>
+                            <option>Education</option>
+                            <option>Bills</option>
+                            <option>Entertainment</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budgetMonth">Month</label>
+                        <input type="month" id="budgetMonth" value="2026-10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budgetDescription">Description</label>
+                        <textarea
+                            id="budgetDescription"
+                            placeholder="Optional budget notes..."></textarea>
+                    </div>
+
+                    <button type="submit" class="save-button">
+                        Save Budget
+                    </button>
+
+                    <p id="saveMessage" role="status" aria-live="polite"></p>
+
+                </form>
+
+                <div class="tip">
+                    &#128161; Setting a monthly budget helps you control
+                    unnecessary spending and save money.
+                </div>
+            </div>
+
+            <div class="overview-card">
+
+                <p class="overview-label">CURRENT MONTHLY BUDGET</p>
+
+                <h2 id="mainBudget">&#8377;20,000</h2>
+
+                <div class="money-row">
+                    <span>Total Budget</span>
+                    <strong id="totalBudget">&#8377;20,000</strong>
+                </div>
+
+                <div class="money-row">
+                    <span>Amount Spent</span>
+                    <strong id="amountSpent">&#8377;11,500</strong>
+                </div>
+
+                <div class="money-row">
+                    <span>Remaining</span>
+                    <strong id="remainingAmount">&#8377;8,500</strong>
+                </div>
+
+                <div class="progress-title">
+                    <span>Budget Used</span>
+                    <span id="percentage">58%</span>
+                </div>
+
+                <div class="progress-background">
+                    <div
+                        class="progress"
+                        id="progressBar"
+                        style="width: 57.5%;">
+                    </div>
+                </div>
+
+                <p class="remaining" id="remainingMessage">
+                    &#10003; You have &#8377;8,500 left for this month.
+                </p>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <strong>Expense<span>Mate</span></strong>
+        <p>Personal Expense &amp; Budget Management System</p>
+        <p>&copy; 2026 ExpenseMate</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById("budgetForm");
+        const amountInput = document.getElementById("budgetAmount");
+        const categoryInput = document.getElementById("budgetCategory");
+        const monthInput = document.getElementById("budgetMonth");
+        const descriptionInput = document.getElementById("budgetDescription");
+        const saveMessage = document.getElementById("saveMessage");
+
+        // Demonstration value only: this is not connected to saved expenses yet.
+        const amountSpent = 11500;
+        const STORAGE_KEY = "expenseMateBudget";
+
+        function formatRupees(amount) {
+            return "\u20B9" + amount.toLocaleString("en-IN", {
+                maximumFractionDigits: 2
+            });
+        }
+
+        function displayBudget(amount) {
+            const remaining = amount - amountSpent;
+            const used = amount > 0
+                ? (amountSpent / amount) * 100
+                : 0;
+            const displayedPercentage = Math.round(used);
+
+            document.getElementById("mainBudget").textContent =
+                formatRupees(amount);
+
+            document.getElementById("totalBudget").textContent =
+                formatRupees(amount);
+
+            document.getElementById("amountSpent").textContent =
+                formatRupees(amountSpent);
+
+            document.getElementById("remainingAmount").textContent =
+                formatRupees(remaining);
+
+            document.getElementById("percentage").textContent =
+                displayedPercentage + "%";
+
+            document.getElementById("progressBar").style.width =
+                Math.min(100, Math.max(0, used)) + "%";
+
+            if (remaining < 0) {
+                document.getElementById("remainingMessage").textContent =
+                    "Budget exceeded by " + formatRupees(Math.abs(remaining)) + ".";
+            } else {
+                document.getElementById("remainingMessage").textContent =
+                    "\u2713 You have " + formatRupees(remaining) +
+                    " left for this month.";
+            }
+        }
+
+        // Load the last budget saved in this browser.
+        function loadBudget() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+
+                if (saved) {
+                    const budget = JSON.parse(saved);
+
+                    if (Number.isFinite(budget.amount) && budget.amount > 0) {
+                        amountInput.value = budget.amount;
+                        categoryInput.value = budget.category || "Overall Budget";
+                        monthInput.value = budget.month || "2026-10";
+                        descriptionInput.value = budget.description || "";
+                        displayBudget(budget.amount);
+                        return;
+                    }
+                }
+            } catch (error) {
+                console.error("Could not load saved budget:", error);
+            }
+
+            displayBudget(20000);
+        }
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const amount = Number(amountInput.value);
+
+            if (!Number.isFinite(amount) || amount <= 0) {
+                saveMessage.textContent = "Please enter a budget greater than zero.";
+                return;
+            }
+
+            const budget = {
+                amount: amount,
+                category: categoryInput.value,
+                month: monthInput.value,
+                description: descriptionInput.value
+            };
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(budget));
+                displayBudget(amount);
+
+                saveMessage.textContent =
+                    "Budget saved successfully in this browser!";
+            } catch (error) {
+                displayBudget(amount);
+                saveMessage.textContent =
+                    "Budget updated for this page, but browser storage failed.";
+            }
+        });
+
+        loadBudget();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Expense | ExpenseMate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">&#8377;</div>
+            <div>
+                <h2>Expense<span>Mate</span></h2>
+                <p>PERSONAL FINANCE</p>
+            </div>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="expense.html" class="active">Expenses</a>
+            <a href="budget.html">Budget</a>
+            <a href="history">History</a>
+            <a href="summary">Summary</a>
+            <a href="compare">Compare</a>
+        </nav>
+    </header>
+
+    <!-- PAGE -->
+    <main class="page">
+        <div class="container">
+
+            <!-- HEADING -->
+            <div class="heading">
+                <div class="tag">EXPENSE MANAGEMENT</div>
+                <h1>Add New Expense</h1>
+                <p>Record your spending and keep track of your money.</p>
+            </div>
+
+            <!-- FORM -->
+            <div class="form-card">
+
+                <form action="addExpense" method="post" onsubmit="return validateForm()" novalidate>
+
+                    <div class="form-grid">
+
+                        <!-- EXPENSE NAME (text) -->
+                        <div class="form-group">
+                            <label>Expense Name</label>
+                            <input type="text" name="expenseName" placeholder="Example: Grocery shopping">
+                        </div>
+
+                        <!-- AMOUNT (number) -->
+                        <div class="form-group">
+                            <label>Amount (&#8377;)</label>
+                            <input type="number" name="amount" placeholder="Enter amount">
+                        </div>
+
+                        <!-- CATEGORY (dropdown) -->
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select name="category">
+                                <option value="">Select category</option>
+                                <option>Food</option>
+                                <option>Travel</option>
+                                <option>Shopping</option>
+                                <option>Education</option>
+                                <option>Bills</option>
+                                <option>Entertainment</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <!-- DATE -->
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" name="date">
+                        </div>
+
+                        <!-- PAYMENT (dropdown) -->
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <select name="paymentMethod">
+                                <option>Cash</option>
+                                <option>UPI</option>
+                                <option>Debit Card</option>
+                                <option>Credit Card</option>
+                                <option>Bank Transfer</option>
+                            </select>
+                        </div>
+
+                        <!-- DESCRIPTION -->
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" name="description" placeholder="Optional">
+                        </div>
+
+                        <!-- EXPENSE TYPE (radio buttons) -->
+                        <div class="form-group">
+                            <label>Expense Type</label>
+                            <div class="options">
+                                <label>
+                                    <input type="radio" name="expenseType" value="Needed" checked>
+                                    Needed
+                                </label>
+                                <label>
+                                    <input type="radio" name="expenseType" value="Wanted">
+                                    Wanted
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- RECURRING (checkbox) -->
+                        <div class="form-group">
+                            <label>Recurring</label>
+                            <div class="options">
+                                <label>
+                                    <input type="checkbox" name="recurring" value="Yes">
+                                    Repeats every month
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- NOTES -->
+                        <div class="form-group full">
+                            <label>Notes</label>
+                            <textarea name="notes" placeholder="Add any additional information..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="button-area">
+                        <a href="index.html" class="cancel">Cancel</a>
+                        <button type="submit" class="add-button">+ Add Expense</button>
+                    </div>
+
+                </form>
+
+                <div class="info">
+                    &#128161; Tip: Recording your expenses regularly helps you understand your spending habits and stay within your budget.
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <strong>Expense<span>Mate</span></strong>
+        <p>Personal Expense &amp; Budget Management System</p>
+        <p>&copy; 2026 ExpenseMate</p>
+    </footer>
+
+    <!-- JAVASCRIPT VALIDATION -->
+    <script>
+        function validateForm() {
+            var form = document.forms[0];
+
+            var name     = form.expenseName.value.trim();
+            var amount   = form.amount.value;
+            var category = form.category.value;
+            var date     = form.date.value;
+            var type     = form.expenseType.value;
+
+            // 1. Expense name: required, at least 3 characters
+            if (name === "") {
+                alert("Please enter the expense name.");
+                form.expenseName.focus();
+                return false;
+            }
+            if (name.length < 3) {
+                alert("Expense name must be at least 3 characters.");
+                form.expenseName.focus();
+                return false;
+            }
+
+            // 2. Amount: required, must be a number, must be more than 0
+            if (amount === "" || isNaN(amount)) {
+                alert("Please enter a valid amount (numbers only).");
+                form.amount.focus();
+                return false;
+            }
+            if (Number(amount) <= 0) {
+                alert("Amount must be greater than 0.");
+                form.amount.focus();
+                return false;
+            }
+
+            // 3. Category: must be selected
+            if (category === "") {
+                alert("Please select a category.");
+                form.category.focus();
+                return false;
+            }
+
+            // 4. Date: required, and not in the future
+            if (date === "") {
+                alert("Please select a date.");
+                form.date.focus();
+                return false;
+            }
+            var now = new Date();
+            var today = now.getFullYear() + "-" +
+                        String(now.getMonth() + 1).padStart(2, "0") + "-" +
+                        String(now.getDate()).padStart(2, "0");
+            if (date > today) {
+                alert("Date cannot be in the future.");
+                form.date.focus();
+                return false;
+            }
+
+            // 5. Expense type: one radio button must be chosen
+            if (type === "") {
+                alert("Please choose Needed or Wanted.");
+                return false;
+            }
+
+            return true;   // everything is fine, send the form to the servlet
+        }
+    </script>
+
+</body>
+</html>
